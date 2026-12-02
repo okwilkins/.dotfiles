@@ -78,6 +78,7 @@ in
     profiles.default = {
       path = "default";
       isDefault = true;
+      spaceRouting.defaultExternalRoute = "little-window";
       search = {
         force = true;
         default = "homelab";
