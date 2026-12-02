@@ -40,6 +40,13 @@ for _, class in ipairs({
     hl.window_rule({ name = "float-" .. class, match = { class = class }, float = true })
 end
 
+hl.window_rule({
+    name = "float-little-zen",
+    match = { class = "^zen-beta$", initial_title = "^Little Zen$" },
+    float = true,
+    center = true,
+})
+
 -- Zen sets extension titles after mapping, too late for a static float rule.
 local function float_zen_bitwarden_extension(window)
     if not window or not window.mapped or window.class ~= "zen-beta" or window.floating then
