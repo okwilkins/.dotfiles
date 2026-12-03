@@ -13,6 +13,7 @@ let
   openvpnNames = builtins.attrNames (builtins.readDir openvpnDir);
 in
 {
+  imports = [ ./ssh-secrets.nix ];
   environment.etc."sops/age/keys.txt" = {
     mode = "0400";
     text = ageKeysContent;
@@ -28,20 +29,6 @@ in
   };
 
   sops.secrets = {
-    "ssh_keys/racoon" = {
-      owner = config.system.username;
-      path = "${config.system.homeDir}/.ssh/racoon";
-    };
-    "ssh_keys/raven" = {
-      owner = config.system.username;
-      path = "${config.system.homeDir}/.ssh/raven";
-    };
-
-    "ssh_keys/oli" = {
-      owner = config.system.username;
-      path = "${config.system.homeDir}/.ssh/oli";
-    };
-
     "nordvpn/username" = { };
     "nordvpn/password" = { };
   }

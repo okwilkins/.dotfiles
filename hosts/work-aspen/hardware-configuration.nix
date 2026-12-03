@@ -21,17 +21,24 @@
     "usb_storage"
     "sr_mod"
   ];
-  boot.initrd.kernelModules = [ ];
+  # UTM defaults to the serial console; show disk unlock on the VM display.
+  boot.kernelParams = [ "console=tty0" ];
+  boot.initrd.kernelModules = [ "virtio_gpu" ];
+  boot.initrd.systemd.fido2.enable = true;
+  boot.initrd.luks.devices.aspen-root = {
+    device = "/dev/disk/by-uuid/254721a9-aa05-4816-9423-f06bc7795bfa";
+    crypttabExtraOpts = [ "fido2-device=auto" "token-timeout=20s" ];
+  };
   boot.kernelModules = [ ];
   boot.extraModulePackages = [ ];
 
   fileSystems."/" = {
-    device = "/dev/disk/by-uuid/5da3f4b0-932f-4b5c-a633-c9f1b5d17e80";
+    device = "/dev/mapper/aspen-root";
     fsType = "ext4";
   };
 
   fileSystems."/boot" = {
-    device = "/dev/disk/by-uuid/890B-EF97";
+    device = "/dev/disk/by-partuuid/b1faed08-196c-4c87-8aba-8aaaec794fb2";
     fsType = "vfat";
     options = [
       "fmask=0077"
@@ -40,7 +47,11 @@
   };
 
   swapDevices = [
-    { device = "/dev/disk/by-uuid/ae91907f-f237-4b5d-b890-6908372585ab"; }
+    {
+      device = "/swapfile";
+      size = 16 * 1024;
+    }
+
   ];
 
   nixpkgs.hostPlatform = lib.mkDefault "aarch64-linux";
@@ -54,4 +65,5 @@
   ];
 
   services.spice-vdagentd.enable = true;
+  services.qemuGuest.enable = true;
 }

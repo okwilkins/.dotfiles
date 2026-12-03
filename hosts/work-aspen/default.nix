@@ -1,10 +1,35 @@
-{ pkgs, config, ... }:
+{
+  pkgs,
+  config,
+  inputs,
+  ...
+}:
 {
   imports = [
     ./hardware-configuration.nix
+    ../../modules/linux/desktop/accounts-service.nix
+    inputs.sops-nix.nixosModules.sops
+    ../../modules/base/ssh-secrets.nix
   ];
 
   programs.zsh.enable = true;
+
+  system.greeter = "noctalia";
+  boot.kernelParams = [ "video=Virtual-1:3024x1964@144" ];
+  services.displayManager.noctalia-greeter.settings.output = {
+    use_synced_settings = false;
+    width = 3024;
+    height = 1964;
+    layout = "Virtual-1:0,0";
+    scales = "Virtual-1:1";
+    refresh_rate = "Virtual-1:144";
+  };
+
+  environment.systemPackages = [
+    pkgs.sops
+    pkgs.age-plugin-fido2-hmac
+  ];
+  sops.age.sshKeyPaths = [ "/etc/ssh/ssh_host_ed25519_key" ];
 
   # Bootloader.
   boot.loader.systemd-boot.enable = true;
