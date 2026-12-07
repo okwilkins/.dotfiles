@@ -1,4 +1,4 @@
-{ pkgs, config, ... }:
+{ pkgs, config, inputs, ... }:
 {
   imports = [
     ./hardware-configuration.nix
@@ -29,6 +29,11 @@
   # Enable networking
   networking.networkmanager.enable = true;
   networking.hostName = "oak-nixos";
+
+  home-manager.users.${config.system.username} = {
+    imports = [ inputs.rex.homeManagerModules.default ];
+    services.rex.enable = true;
+  };
 
   # Configure keymap in X11
   services.xserver.xkb = {
