@@ -7,6 +7,7 @@
     ./fastfetch.nix
     ./bottom.nix
     ./yazi.nix
+    ./antigravity.nix
     ./opencode.nix
     ./tuicr.nix
     ./gh-dash.nix
