@@ -2,16 +2,29 @@
   pins,
   config,
   osConfig,
+  pkgs,
   ...
 }:
 let
   src = pins.cursor-plugins;
   dir = "${osConfig.system.xdg.configDir}/opencode";
   opencodeDir = "${config.home.homeDirectory}/${dir}";
+
+  pstack = pkgs.runCommandLocal "pstack-opencode" { } ''
+    mkdir -p "$out/skills"
+    for item in ${src}/pstack/*; do
+      name="$(basename "$item")"
+      if [ "$name" != "skills" ]; then
+        ln -s "$item" "$out/$name"
+      fi
+    done
+    ln -s ${src}/pstack/skills/* "$out/skills/"
+    ln -s ${src}/cursor-team-kit/skills/deslop "$out/skills/deslop"
+  '';
 in
 {
   home.file = {
-    "${dir}/pstack".source = "${src}/pstack";
+    "${dir}/pstack".source = pstack;
 
     "${dir}/pstack-opencode.md".text = ''
       # Running pstack skills in OpenCode
