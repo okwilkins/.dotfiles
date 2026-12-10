@@ -7,19 +7,89 @@
   pkgs,
   ...
 }:
+let
+  profileBin = "/etc/profiles/per-user/${osConfig.system.username}/bin";
+
+  # INFO: xdg-open's generic handler on Hyprland ignores `Terminal=true` in
+  # nvim.desktop and strips `#L...` fragments unless `%U` is used. Wrap nvim in
+  # Ghostty so clicking file links in agy/opencode or Luciole opens a terminal.
+  nvimGhostty = pkgs.writers.writePython3Bin "nvim-ghostty" { } ''
+    import os
+    import re
+    import shutil
+    import sys
+    from urllib.parse import unquote, urlparse
+
+    profile_bin = "${profileBin}"
+    ghostty = shutil.which("ghostty") or os.path.join(profile_bin, "ghostty")
+    nvim = shutil.which("nvim") or os.path.join(profile_bin, "nvim")
+
+    paths = []
+    line = None
+
+    for arg in sys.argv[1:]:
+        if arg.startswith("file://"):
+            parsed = urlparse(arg)
+            path = unquote(parsed.path)
+            if line is None and parsed.fragment:
+                match = re.match(r"^L?(\d+)", parsed.fragment)
+                if match:
+                    line = match.group(1)
+            paths.append(path)
+        else:
+            match = re.match(r"^(.+):(\d+)(?::\d+)?$", arg)
+            if (
+                match
+                and not os.path.exists(arg)
+                and os.path.exists(match.group(1))
+            ):
+                if line is None:
+                    line = match.group(2)
+                paths.append(match.group(1))
+            else:
+                paths.append(arg)
+
+    cmd = [ghostty, "-e", nvim]
+    if line is not None and len(paths) == 1:
+        cmd.append(f"+{line}")
+    if paths:
+        cmd.append("--")
+        cmd.extend(paths)
+
+    os.execvp(ghostty, cmd)
+  '';
+in
 {
   home.packages = with pkgs; [
     xdg-utils # provides cli tools such as `xdg-mime` `xdg-open`
     xdg-user-dirs
+    nvimGhostty
   ];
 
   xdg.configFile."mimeapps.list".force = true;
+  xdg.configFile."xdg-terminals.list".text = "com.mitchellh.ghostty.desktop\n";
+
   xdg = {
     enable = true;
     cacheHome = osConfig.system.xdg.cacheHome;
     configHome = osConfig.system.xdg.configHome;
     dataHome = osConfig.system.xdg.dataHome;
     stateHome = osConfig.system.xdg.stateHome;
+
+    desktopEntries.nvim-ghostty = {
+      name = "Neovim (Ghostty)";
+      genericName = "Text Editor";
+      comment = "Edit text files in Ghostty";
+      exec = "${nvimGhostty}/bin/nvim-ghostty %U";
+      icon = "nvim";
+      terminal = false;
+      noDisplay = true;
+      categories = [
+        "Utility"
+        "TextEditor"
+        "Development"
+      ];
+    };
 
     # manage $XDG_CONFIG_HOME/mimeapps.list
     # xdg search all desktop entries from $XDG_DATA_DIRS, check it by command:
@@ -38,7 +108,7 @@
             "firefox.desktop"
           ];
           editor = [
-            "nvim.desktop"
+            "nvim-ghostty.desktop"
           ];
           imageViewer = [
             "imv.desktop"
@@ -47,18 +117,27 @@
             "mpv.desktop"
           ];
           fileBrowser = [
-            "org.gnome.Nautilus.desktop"
+            "dev.noctalia.luciole.desktop"
           ];
         in
         {
           "inode/directory" = fileBrowser;
 
-          "application/json" = browser;
+          "application/json" = editor;
+          "application/schema+json" = editor;
+          "application/toml" = editor;
+          "application/yaml" = editor;
+          "application/x-yaml" = editor;
+          "application/x-shellscript" = editor;
+          "application/javascript" = editor;
+          "application/x-javascript" = editor;
+          "application/typescript" = editor;
+          "application/x-typescript" = editor;
           "application/pdf" = browser;
 
+          "text/*" = editor;
           "text/html" = browser;
           "text/xml" = browser;
-          "text/plain" = editor;
           "application/xml" = browser;
           "application/xhtml+xml" = browser;
           "application/xhtml_xml" = browser;
