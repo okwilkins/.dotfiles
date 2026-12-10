@@ -33,6 +33,10 @@ in
         mode = "dark";
         source = "custom";
         custom_palette = "catppuccin-sapphire";
+        templates = {
+          enable_builtin_templates = true;
+          builtin_ids = [ "luciole" ];
+        };
       };
 
       bar.default = {

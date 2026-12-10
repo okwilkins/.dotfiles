@@ -14,6 +14,7 @@
     # ./wlogout
     # ./swaync
     ./libre_pods.nix
+    ./luciole.nix
     ./noctalia.nix
     ./steam.nix
     ./xdg.nix
@@ -30,9 +31,6 @@
     playerctl
     pavucontrol
     imv
-    nautilus
-    # Allows for viewing archived files with Nautilus
-    file-roller
   ];
 
   programs.mpv = {

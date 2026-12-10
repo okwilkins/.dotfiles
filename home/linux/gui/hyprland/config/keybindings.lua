@@ -5,7 +5,7 @@ local mainMod = "SUPER"
 hl.bind(mainMod .. " + t", hl.dsp.exec_cmd("ghostty"))
 hl.bind(mainMod .. " + n", hl.dsp.exec_cmd("noctalia msg panel-toggle control-center notifications"))
 hl.bind(mainMod .. " + q", hl.dsp.window.close())
-hl.bind(mainMod .. " + e", hl.dsp.exec_cmd("nautilus"))
+hl.bind(mainMod .. " + e", hl.dsp.exec_cmd("luciole"))
 hl.bind(mainMod .. " + v", hl.dsp.window.float({ action = "toggle" }))
 hl.bind(mainMod .. " + space", hl.dsp.exec_cmd("noctalia msg panel-toggle launcher"))
 -- INFO: Only works when not using tiling

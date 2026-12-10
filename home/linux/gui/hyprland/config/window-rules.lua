@@ -31,8 +31,8 @@ hl.window_rule({
 for _, class in ipairs({
     "^(com%.ghostty%.fastfetch)$",
     "^imv$",
-    "^org%.gnome%.FileRoller$",
-    "^org%.gnome%.Nautilus$",
+    "^dev[.]noctalia[.]luciole$",
+    "^dev[.]noctalia[.]luciole-chooser$",
     "^org%.pulseaudio%.pavucontrol$",
     "^com%.github%.wwmm%.easyeffects$",
     "^io%.github%.kaii_lb%.Overskride$",
