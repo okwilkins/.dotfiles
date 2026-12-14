@@ -8,6 +8,7 @@
     ./bottom.nix
     ./yazi.nix
     ./antigravity.nix
+    ./codex.nix
     ./opencode.nix
     ./tuicr.nix
     ./gh-dash.nix
