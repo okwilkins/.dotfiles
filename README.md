@@ -20,7 +20,7 @@ The configuration of each application has two ideas in mind:
 | **Terminal**                                                   | [Ghostty](https://ghostty.org/)                                                      |
 | **Desktop Shell**                                              | [Noctalia](https://noctalia.dev)                                                     |
 | **Display Manager**                                            | [greetd](https://git.sr.ht/~kennylevinsen/greetd) + [Noctalia Greeter](https://github.com/noctalia-dev/noctalia-greeter) |
-| **File Manager**                                               | [Yazi](https://github.com/sxyazi/yazi) + [Nautilus](https://apps.gnome.org/Nautilus) |
+| **File Manager**                                               | [Yazi](https://github.com/sxyazi/yazi) + [Luciole](https://github.com/noctalia-dev/luciole) |
 | **Shell**                                                      | [Zsh](https://www.zsh.org) + [Starship](https://starship.rs)                         |
 | **Media Player**                                               | [mpv](https://mpv.io)                                                                |
 | **Text Editor**                                                | [Neovim](https://neovim.io)                                                          |
