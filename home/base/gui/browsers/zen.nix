@@ -28,6 +28,7 @@ let
     (pin "gmail" "Gmail" "https://mail.google.com")
     (pin "youtube-music" "YouTube Music" "https://music.youtube.com/")
     (pin "messenger" "Messenger" "https://www.messenger.com")
+    (pin "gemini" "Gemini" "https://gemini.google.com/")
     (pin "grok" "Grok" "https://grok.com/")
     (pin "x-twitter" "X" "https://x.com/home")
     (pin "github" "GitHub" "https://github.com/")
@@ -39,7 +40,7 @@ let
 
   # Use the H8s directories for groups of services and pin individual services directly.
   homelabPins = {
-    Applications = folder "2f28f068-6ff7-4201-b7aa-3ed920736c07" 10 [
+    Applications = folder "2f28f068-6ff7-4201-b7aa-3ed920736c07" 11 [
       (pin "personal-website" "Personal Website" "https://www.okwilkins.dev")
       (pin "git" "Git" "https://git.okwilkins.dev")
       (pin "excalidraw" "Excalidraw" "https://draw.okwilkins.dev/")
