@@ -46,22 +46,13 @@ in
     inputs.noctalia-greeter.nixosModules.default
   ];
 
-  nix.settings = {
-    extra-substituters = [ "https://noctalia.cachix.org" ];
-    extra-trusted-public-keys = [
-      "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="
-    ];
-  };
-
   programs.hyprland = {
     enable = true;
     xwayland.enable = true;
   };
 
   xdg.portal = {
-    extraPortals = [
-      inputs.luciole.packages.${pkgs.stdenv.hostPlatform.system}.default
-    ];
+    extraPortals = [ pkgs.luciole ];
     config.hyprland = {
       default = [
         "hyprland"
@@ -76,7 +67,7 @@ in
 
   services.displayManager.noctalia-greeter = {
     enable = lib.mkIf (config.system.greeter == "noctalia") true;
-    package = inputs.noctalia-greeter.packages.${pkgs.stdenv.hostPlatform.system}.default;
+    package = pkgs.noctalia-greeter;
     settings = {
       session.default = "hyprland";
       appearance = {

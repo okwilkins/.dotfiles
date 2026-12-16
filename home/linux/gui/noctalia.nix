@@ -23,6 +23,7 @@ in
 
   programs.noctalia = {
     enable = true;
+    package = pkgs.noctalia;
 
     customPalettes = {
       catppuccin-sapphire = builtins.fromJSON (builtins.readFile ./noctalia/catppuccin-sapphire.json);
