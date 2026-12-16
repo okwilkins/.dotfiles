@@ -135,7 +135,7 @@
         }
     ],
     "transcription": {
-        "model": "cohere_transcribe",
+        "model": "cohere_transcribe_2",
         "language": "en"
     },
     "dictation_hotkey": {
