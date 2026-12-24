@@ -10,6 +10,7 @@
     ./antigravity.nix
     ./codex.nix
     ./opencode.nix
+    ./skills.nix
     ./tuicr.nix
     ./gh-dash.nix
   ];
