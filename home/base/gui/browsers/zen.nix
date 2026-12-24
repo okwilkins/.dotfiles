@@ -45,6 +45,7 @@ let
       (pin "git" "Git" "https://git.okwilkins.dev")
       (pin "excalidraw" "Excalidraw" "https://draw.okwilkins.dev/")
       (pin "books" "Books" "https://books.okwilkins.dev")
+      (pin "karakeep" "Karakeep" "https://keep.okwilkins.dev")
       (pin "convert" "Img Convert" "https://convert.okwilkins.dev")
       (pin "link" "Link" "https://link.okwilkins.dev")
     ];
@@ -172,6 +173,7 @@ in
           [
             "addon@darkreader.org" # Dark Reader
             "{446900e4-71c2-419f-a6a7-df9c091e268b}" # Bitwarden
+            "addon@karakeep.app" # Karakeep
             "jid1-MnnxcxisBPnSXQ@jetpack" # Privacy Badger
             "{a4c4eda4-fb84-4a84-b4a1-f7c1cbf2a1ad}" # Refined GitHub
             "{762f9885-5a13-4abd-9c77-433dcd38b8fd}" # Return YouTube Dislike
