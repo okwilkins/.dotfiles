@@ -107,6 +107,19 @@
       "url": "https://github.com/sahaj-b/ghostty-cursor-shaders/archive/9ad9158a93c0de0c045e1c6b27df37da698bc8af.tar.gz",
       "hash": "sha256-TnoQvptwjs6P5/JfJO1CR3yhCfCcaw5wvPr5oEhn4Ho="
     },
+    "janestreet-agent-skills": {
+      "type": "Git",
+      "repository": {
+        "type": "GitHub",
+        "owner": "janestreet",
+        "repo": "agent_skills"
+      },
+      "branch": "master",
+      "submodules": false,
+      "revision": "45a7e47ad18b692e0df94df5619bc38b482f3d51",
+      "url": "https://github.com/janestreet/agent_skills/archive/45a7e47ad18b692e0df94df5619bc38b482f3d51.tar.gz",
+      "hash": "sha256-Pqx/s/QdyNF63jaYKomoSoYDZM/Sdl5+7g05GesJRSw="
+    },
     "noctalia-community-plugins": {
       "type": "Git",
       "repository": {
@@ -135,6 +148,19 @@
       "revision": "1b6ab6990323c062c2e766331fb82d52da0156ed",
       "url": "https://api.github.com/repos/ndom91/rose-pine-hyprcursor/tarball/refs/tags/v0.3.2",
       "hash": "sha256-ArUX5qlqAXUqcRqHz4QxXy3KgkfasTPA/Qwf6D2kV0U="
+    },
+    "smintfy-skills": {
+      "type": "Git",
+      "repository": {
+        "type": "GitHub",
+        "owner": "Smintfy",
+        "repo": "skills"
+      },
+      "branch": "main",
+      "submodules": false,
+      "revision": "1cb584c4505c3db2776c5bdee6e7189f335b980e",
+      "url": "https://github.com/Smintfy/skills/archive/1cb584c4505c3db2776c5bdee6e7189f335b980e.tar.gz",
+      "hash": "sha256-XVVMk9ImqsN2llMdcUYlcal85FlPInYRWzrsrWs8fEY="
     },
     "wavefox": {
       "type": "GitRelease",
