@@ -14,11 +14,17 @@ local overlay0 = rgba(mocha.overlay0Alpha, "e6")
 --### MONITORS ###
 ----------------
 
+local width = os.getenv("MOONSHINE_CLIENT_WIDTH")
+local mode = "preferred"
+if width then
+    mode = width .. "x" .. os.getenv("MOONSHINE_CLIENT_HEIGHT") .. "@" .. os.getenv("MOONSHINE_CLIENT_FRAMERATE")
+end
+
 hl.monitor({
     output = "",
-    mode = "preferred",
+    mode = mode,
     position = "auto",
-    scale = "auto",
+    scale = width and 1 or "auto",
 })
 
 -----------------------------
@@ -194,7 +200,13 @@ hl.device({
     scroll_factor = 0.2,
 })
 
-require("hypr-hardware")
 require("keybindings")
 require("window-rules")
-require("autostart")
+if width then
+    hl.on("hyprland.start", function()
+        hl.exec_cmd("noctalia")
+    end)
+else
+    require("hypr-hardware")
+    require("autostart")
+end
