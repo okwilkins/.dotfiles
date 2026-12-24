@@ -14,7 +14,6 @@ let
     fi
     exec ${hex} "$@"
   '';
-  timeout = lib.getExe' pkgs.coreutils "timeout";
   settings = builtins.fromJSON (builtins.readFile ./hex/settings.json);
   replacements = lib.concatMap (
     entry:
@@ -54,10 +53,6 @@ in
     Name=Quit Hex
     Exec=${hex} quit
   '';
-
-  systemd.user.services.hex.Service.ExecStartPost = [
-    "-${timeout} -k 1s 5s ${pkgs.libnotify}/bin/notify-send --app-name=Hex --icon=anomaly.hex 'Hex started'"
-  ];
 
   programs.hex = {
     enable = true;

@@ -134,6 +134,9 @@
             ]
         }
     ],
+    "meetings": {
+        "enabled": true
+    },
     "transcription": {
         "model": "cohere_transcribe_2",
         "language": "en"
@@ -168,7 +171,8 @@
         "enabled": false
     },
     "labs": {
-        "failure_notices": true
+        "failure_notices": true,
+        "speaker_diarization": true
     },
     "dictation_processing": {
         "default_mode": {
