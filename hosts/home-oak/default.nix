@@ -2,6 +2,8 @@
 {
   imports = [
     ./hardware-configuration.nix
+    ./moonshine.nix
+    ./networking.nix
     ./nvidia.nix
   ];
 
