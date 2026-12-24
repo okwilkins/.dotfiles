@@ -1,6 +1,7 @@
 { ... }:
 {
   imports = [
+    ./antigravity/hud.nix
     ./antigravity/skills/pstack.nix
   ];
 
@@ -13,7 +14,14 @@
       toolPermission = "always-proceed";
       artifactReviewPolicy = "always-proceed";
       allowNonWorkspaceAccess = true;
+      altScreenMode = "always";
       colorScheme = "terminal";
+      verbosity = "low";
+      runningLightSpeed = "off";
+      showTips = false;
+      showFeedbackSurvey = false;
+      useTerminalCursor = true;
+      pickerGrouping = "grouped";
       notifications = true;
       editorMode = "vim";
       vimInsertFirst = true;
