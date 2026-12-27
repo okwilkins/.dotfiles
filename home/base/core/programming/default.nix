@@ -14,7 +14,6 @@ in
     go
     gcc
     python312
-    poetry
     # Cloud/Devops
     awscli2
     kubectl
