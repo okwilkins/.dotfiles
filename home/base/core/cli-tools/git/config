@@ -7,9 +7,11 @@
     defaultBranch = main
 
 [pull]
+    autoStash = true
     rebase = true
 
 [rebase]
+    autoStash = true
     # Keep dates when rebasing
     instructionFormat = %s%nexec GIT_COMMITTER_DATE=\"%cD\" git commit --amend --no-edit
 
