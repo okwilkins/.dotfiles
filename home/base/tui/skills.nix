@@ -34,7 +34,10 @@ in
     sharedSkill "isometric-technical-drawing" "${pins.smintfy-skills}/skills/isometric-technical-drawing"
     // sharedSkill "socratic-tutor" "${pins.janestreet-agent-skills}/socratic-tutor"
     // sharedSkill "visualize" visualize
-    // lib.optionalAttrs isLinux (sharedSkill "karakeep" "${pkgs.karakeep.src}/skills");
+    // lib.optionalAttrs isLinux (
+      sharedSkill "karakeep" "${pkgs.karakeep.src}/skills"
+      // sharedSkill "karakeep-page" ./skills/karakeep-page
+    );
 
   home.packages = [
     pkgs.nodejs_24

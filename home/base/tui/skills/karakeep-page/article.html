@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="{{lang}}">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>{{title}}</title>
+	<link rel="canonical" href="{{source_url}}">
+	<meta name="author" content="{{author}}">
+	<meta name="description" content="{{description}}">
+	<meta property="og:type" content="article">
+	<meta property="og:title" content="{{title}}">
+	<meta property="og:site_name" content="{{publisher}}">
+	<meta property="article:published_time" content="{{published_at}}">
+	<style>
+		:root {
+			color-scheme: light dark;
+			--paper: #fff;
+			--ink: #17202a;
+			--accent: #046da7;
+			--muted: #566471;
+			--panel: #f4f9fc;
+		}
+
+		@media (prefers-color-scheme: dark) {
+			:root {
+				--paper: #14181c;
+				--ink: #e8ebed;
+				--accent: #86c8f3;
+				--muted: #b0c2d0;
+				--panel: #1b2832;
+			}
+		}
+
+		body {
+			margin: 0;
+			background: var(--paper);
+			color: var(--ink);
+			font: 18px/1.62 system-ui, sans-serif;
+		}
+
+		article {
+			box-sizing: border-box;
+			max-width: 800px;
+			margin: auto;
+			padding: 24px clamp(16px, 4vw, 36px) 80px;
+			overflow-wrap: anywhere;
+		}
+
+		h1, h2, h3 {
+			letter-spacing: -.025em;
+			line-height: 1.21;
+			text-wrap: balance;
+		}
+
+		h1 { font-size: clamp(30px, 5vw, 41px); margin: 25px 0 12px; }
+		h2 { font-size: 1.65em; margin: 1.6em 0 .6em; }
+		h3 { font-size: 1.3em; margin: 1.6em 0 .6em; }
+		a { color: var(--accent); text-underline-offset: .15em; }
+		h2 a { color: inherit; text-decoration: none; }
+		h2 a:hover, h2 a:focus-visible { color: var(--accent); text-decoration: underline; }
+		li { margin: .4em 0; }
+		figure { margin: 1.8em 0; text-align: center; }
+		img { display: block; margin: auto; max-width: 100%; height: auto; border-radius: 12px; }
+		figcaption, .byline { color: var(--muted); font-size: .86em; margin-top: 8px; }
+		.byline { text-wrap: balance; }
+
+		blockquote {
+			margin: 1.3em 0;
+			border-left: 3px solid var(--accent);
+			padding: .25em 1em;
+			background: var(--panel);
+		}
+
+		blockquote p { margin: .55em 0; }
+		pre {
+			white-space: pre-wrap;
+			background: var(--panel);
+			font: 14px/1.55 monospace;
+			padding: 1.2em;
+			border-radius: 10px;
+		}
+	</style>
+</head>
+<body>
+	<main>
+		<article>
+			<img src="data:image/webp;base64,{{cover_webp}}" alt="{{cover_alt}}" width="800" height="320">
+			<h1>{{title}}</h1>
+			<p class="byline">
+				<a href="{{author_url}}">{{author}}</a> ·
+				<time datetime="{{published_at}}">{{date}}</time> ·
+				<a href="{{source_url}}">Original on {{publisher}}</a>
+			</p>
+			{{body_html}}
+		</article>
+	</main>
+</body>
+</html>
