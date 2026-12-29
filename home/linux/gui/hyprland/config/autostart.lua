@@ -10,7 +10,6 @@ hl.on("hyprland.start", function()
     )
 
     hl.exec_cmd("noctalia")
-    hl.exec_cmd("zen -P default")
 end)
 
 hl.on("hyprland.shutdown", function()
