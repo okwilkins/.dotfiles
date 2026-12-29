@@ -112,5 +112,7 @@ in
   environment.systemPackages = with pkgs; [
     # Core tools
     wl-clipboard
+    # INFO: Provides gio trash for Electron apps
+    glib.bin
   ];
 }
