@@ -70,6 +70,16 @@
     "flakes"
   ];
 
+  systemd.services.nix-daemon.serviceConfig = {
+    # Give Nix six P-cores and all E-cores, excluding the first two P-cores (CPUs 0-3)
+    # lscpu -e=CPU,CORE,MAXMHZ
+    AllowedCPUs = "4-31";
+    Nice = 10;
+    MemoryHigh = "32G";
+    MemoryMax = "40G";
+    MemorySwapMax = "2G";
+  };
+
   # https://nixos.wiki/wiki/Bluetooth
   hardware.bluetooth = {
     enable = true;
