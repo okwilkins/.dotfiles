@@ -24,6 +24,9 @@ configs/yazi/theme.toml text eol=lf diff linguist-language=TOML linguist-detecta
 # Markdown
 *.md     text eol=lf diff linguist-language=Markdown linguist-detectable=false
 
+# HTML
+*.html   text eol=lf diff linguist-language=HTML linguist-detectable=false
+
 # Images (no text conversion or diff)
 *.png    binary
 *.jpg    binary
