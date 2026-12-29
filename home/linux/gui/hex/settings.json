@@ -3,7 +3,8 @@
         {
             "term": "Hyprland",
             "sounds_like": [
-                "hyper land"
+                "hyper land",
+                "Hyperland"
             ]
         },
         {
@@ -131,6 +132,13 @@
             "term": "glove80",
             "sounds_like": [
                 "Glove eighty"
+            ]
+        },
+        {
+            "term": "Karakeep",
+            "sounds_like": [
+                "Carrakeep",
+                "Cara keep"
             ]
         }
     ],
