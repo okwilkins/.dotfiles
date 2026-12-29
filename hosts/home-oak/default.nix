@@ -1,4 +1,9 @@
-{ pkgs, config, inputs, ... }:
+{
+  pkgs,
+  config,
+  inputs,
+  ...
+}:
 {
   imports = [
     ./hardware-configuration.nix
@@ -34,7 +39,13 @@
 
   home-manager.users.${config.system.username} = {
     imports = [ inputs.rex.homeManagerModules.default ];
-    services.rex.enable = true;
+    services.rex = {
+      enable = true;
+      tailscale = {
+        enable = true;
+        allowTailnetMembers = true;
+      };
+    };
   };
 
   # Configure keymap in X11
