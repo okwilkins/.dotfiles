@@ -90,9 +90,9 @@
       },
       "branch": "main",
       "submodules": false,
-      "revision": "3f7f415a493a0d5d42c8a178469f0146e8e7f6a1",
-      "url": "https://github.com/cursor/plugins/archive/3f7f415a493a0d5d42c8a178469f0146e8e7f6a1.tar.gz",
-      "hash": "sha256-+RaJW4cvR+7SvZq0uh+faBudr1VOwdbv0gTsxJz2e3o="
+      "revision": "21a2ea88a5d73022a8f8079f6a710399e343113b",
+      "url": "https://github.com/cursor/plugins/archive/21a2ea88a5d73022a8f8079f6a710399e343113b.tar.gz",
+      "hash": "sha256-pKCIP+XznNZlXzykmGIY3dpqEpbRacNncn6FSJVTbgI="
     },
     "ghostty-cursor-shaders": {
       "type": "Git",
@@ -161,6 +161,19 @@
       "revision": "1ec0b1e8d05176dc7ea20133eb101a6914748cfd",
       "url": "https://github.com/Smintfy/skills/archive/1ec0b1e8d05176dc7ea20133eb101a6914748cfd.tar.gz",
       "hash": "sha256-NU3d2blP2KGhFj8iWRxSRMtWbS4drMXjeB59CCel/Ew="
+    },
+    "visualize": {
+      "type": "Git",
+      "repository": {
+        "type": "GitHub",
+        "owner": "Aaryan1524",
+        "repo": "Visualize"
+      },
+      "branch": "main",
+      "submodules": false,
+      "revision": "7acb74bc8aa800a1290f4f4fcf1f7b352c13e29b",
+      "url": "https://github.com/Aaryan1524/Visualize/archive/7acb74bc8aa800a1290f4f4fcf1f7b352c13e29b.tar.gz",
+      "hash": "sha256-W5OJPlx8ekEF9btDwmK668IXtqa25u7OkqAxnLEkRfc="
     },
     "wavefox": {
       "type": "GitRelease",
