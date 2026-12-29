@@ -75,7 +75,7 @@ in
         # v4 useSeparateOpacity = false made the bar inherit panelBackgroundOpacity.
         background_opacity = 0.76;
         margin_edge = 4;
-        margin_ends = 4;
+        margin_ends = 40;
         thickness = 31;
         padding = 12;
         widget_spacing = 8;
@@ -94,7 +94,6 @@ in
           "bitwarden"
           "noctalia/screen_recorder:recorder"
           "notifications"
-          "keyboard_layout"
           "battery"
           "volume"
           "bluetooth"
@@ -146,7 +145,6 @@ in
         control-center.custom_image_colorize = true;
         # v5 has no hover-expanding labels; keep the compact v4 idle layout.
         # Values remain available in hover tooltips and the corresponding panels.
-        keyboard_layout.show_label = false;
         battery.show_label = false;
         bluetooth.show_label = false;
         network.show_label = false;
