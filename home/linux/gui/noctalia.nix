@@ -11,6 +11,15 @@ let
     cp -r ${pins.noctalia-community-plugins}/tailscale/. $out/tailscale/
   '';
 
+  wallpaperVideo = pkgs.fetchurl {
+    name = "meadow.mp4";
+    url = "https://drive.usercontent.google.com/download?id=1_W5GlGo-0KPivoIhIaWedc-ysnQriElF&export=download&confirm=t";
+    hash = "sha256-MdLPCeFkXEqGO4AdjDjhmKre8uaW+3lXoiE+YaFdkVI=";
+  };
+  wallpaperImage = pkgs.runCommand "meadow.png" { } ''
+    ${pkgs.ffmpeg}/bin/ffmpeg -v error -i ${wallpaperVideo} -frames:v 1 -update 1 "$out"
+  '';
+
   # https://github.com/NixOS/branding generates the NixOS logo assets; use the
   # official logomark instead of the legacy nixos-icons snowflake.
   nixLogo =
@@ -20,6 +29,21 @@ in
   imports = [
     inputs.noctalia.homeModules.default
   ];
+
+  home.file."Pictures/wallpapers/desktop.png".source = wallpaperImage;
+
+  # Avoid --auto-mode FULL: a fullscreen app on the TV would pause every display.
+  systemd.user.services.mpvpaper = {
+    Unit = {
+      Description = "Video wallpaper";
+      PartOf = [ "hyprland-session.target" ];
+    };
+    Service = {
+      ExecStart = ''${pkgs.mpvpaper}/bin/mpvpaper --auto-pause -o "no-audio loop-file=inf hwdec=auto panscan=1.0" ALL ${wallpaperVideo}'';
+      Restart = "on-failure";
+    };
+    Install.WantedBy = [ "hyprland-session.target" ];
+  };
 
   programs.noctalia = {
     enable = true;
@@ -169,6 +193,7 @@ in
 
       lockscreen = {
         enabled = true;
+        wallpaper = "${wallpaperImage}";
         lock_before_suspend = true;
         blur_intensity = 0.6;
         # v4's pre-lock countdown has no v5 equivalent. A passwordless unlock
@@ -177,15 +202,9 @@ in
       };
 
       wallpaper = {
-        enabled = true;
-        directory = "${osConfig.system.homeDir}/Pictures/wallpapers";
-        fill_mode = "crop";
-        fill_color = "#000000";
-        transition_duration = 1500;
-        edge_smoothness = 0.05;
-        transition_on_startup = true;
+        enabled = false;
+        default.path = "${wallpaperImage}";
       };
-      wallpaper.default.path = "${osConfig.system.homeDir}/Pictures/wallpapers/leaf.jpg";
 
       notification = {
         position = "top_right";
@@ -245,9 +264,7 @@ in
       control_center.shortcuts = [
         { type = "wifi"; }
         { type = "bluetooth"; }
-        { type = "wallpaper"; }
         { type = "notification"; }
-        # v5 only displays six shortcuts; power profiles remain in the Power tab.
         { type = "caffeine"; }
         { type = "nightlight"; }
       ];

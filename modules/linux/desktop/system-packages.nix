@@ -28,7 +28,7 @@ let
     on_hover = "mOnHover";
   };
   homeFiles = config.home-manager.users.${config.system.username}.home.file;
-  wallpaper = homeFiles."Pictures/wallpapers/leaf.jpg".source;
+  wallpaper = homeFiles."Pictures/wallpapers/desktop.png".source;
   blurredWallpaper =
     pkgs.runCommand "noctalia-greeter-wallpaper.png"
       {
