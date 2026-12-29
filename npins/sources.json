@@ -133,6 +133,19 @@
       "url": "https://github.com/noctalia-dev/community-plugins/archive/2aa247e8fcfee57e520048e02eca3e33dfebfe67.tar.gz",
       "hash": "sha256-cJDeFpjLFszUTJ5JPPT2T3RWjtG10Vxiuc1Yy/8shgM="
     },
+    "noctalia-official-plugins": {
+      "type": "Git",
+      "repository": {
+        "type": "GitHub",
+        "owner": "noctalia-dev",
+        "repo": "official-plugins"
+      },
+      "branch": "main",
+      "submodules": false,
+      "revision": "d970c00ad135fa53a81576964180883dc93db920",
+      "url": "https://github.com/noctalia-dev/official-plugins/archive/d970c00ad135fa53a81576964180883dc93db920.tar.gz",
+      "hash": "sha256-GyZkDuklJnHnSgdqtuKFBdY5MaYyI9sPnY5NoExIKdU="
+    },
     "rose-pine-hyprcursor": {
       "type": "GitRelease",
       "repository": {

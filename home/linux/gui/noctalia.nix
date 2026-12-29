@@ -6,9 +6,10 @@
   ...
 }:
 let
-  communityPlugins = pkgs.runCommand "noctalia-community-plugins" { } ''
+  plugins = pkgs.runCommand "noctalia-plugins" { } ''
     mkdir -p $out
-    cp -r ${pins.noctalia-community-plugins}/tailscale/. $out/tailscale/
+    cp -r ${pins.noctalia-community-plugins}/tailscale $out/
+    cp -r ${pins.noctalia-official-plugins}/{bitwarden,screen_recorder} $out/
   '';
 
   wallpaperVideo = pkgs.fetchurl {
@@ -28,6 +29,11 @@ in
 {
   imports = [
     inputs.noctalia.homeModules.default
+  ];
+
+  home.packages = with pkgs; [
+    bitwarden-cli
+    gpu-screen-recorder
   ];
 
   home.file."Pictures/wallpapers/desktop.png".source = wallpaperImage;
@@ -85,6 +91,8 @@ in
         center = [ "workspaces" ];
         end = [
           "tray"
+          "bitwarden"
+          "noctalia/screen_recorder:recorder"
           "notifications"
           "keyboard_layout"
           "battery"
@@ -101,6 +109,12 @@ in
           format = "{:%H:%M %a, %b %d}";
           vertical_format = "{:%H %M - %d %m}";
           tooltip_format = "{:%H:%M %a, %b %d}";
+        };
+        bitwarden = {
+          type = "custom_button";
+          glyph = "shield-lock";
+          tooltip = "Search Bitwarden";
+          actions.left = "panel-toggle launcher /bw";
         };
         workspaces = {
           label_source = "id";
@@ -346,12 +360,14 @@ in
         auto_update = "none";
         enabled = [
           "davemhammer/tailscale"
+          "noctalia/bitwarden"
+          "noctalia/screen_recorder"
         ];
         source = [
           {
             name = "nix";
             kind = "path";
-            location = "${communityPlugins}";
+            location = "${plugins}";
             enabled = true;
           }
         ];
@@ -360,6 +376,13 @@ in
       plugin_settings."davemhammer/tailscale" = {
         ssh_user = osConfig.system.username;
         refresh_interval = 10;
+      };
+      plugin_settings."noctalia/bitwarden" = {
+        vault_timeout = "custom";
+        vault_timeout_custom_minutes = 15;
+        clear_clipboard_seconds = 30;
+        gen_length = 24;
+        gen_special = true;
       };
     };
   };
