@@ -14,8 +14,8 @@ let
 
   wallpaperVideo = pkgs.fetchurl {
     name = "meadow.mp4";
-    url = "https://drive.usercontent.google.com/download?id=1_W5GlGo-0KPivoIhIaWedc-ysnQriElF&export=download&confirm=t";
-    hash = "sha256-MdLPCeFkXEqGO4AdjDjhmKre8uaW+3lXoiE+YaFdkVI=";
+    url = "https://drive.usercontent.google.com/download?id=1McIqEgaL92vuxMuR8t7TObi2uaU3OkQQ&export=download&confirm=t";
+    hash = "sha256-h4z47SygtUi4NlMpnXVP9P9L4Gmu/ie3/34gJW7UzfY=";
   };
   wallpaperImage = pkgs.runCommand "meadow.png" { } ''
     ${pkgs.ffmpeg}/bin/ffmpeg -v error -i ${wallpaperVideo} -frames:v 1 -update 1 "$out"
