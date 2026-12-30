@@ -32,6 +32,10 @@ in
     lib.recursiveUpdate settings { dictation_processing.default_mode.replacements = replacements; }
   );
 
+  systemd.user.services.hex.Unit.X-Restart-Triggers = [
+    config.xdg.dataFile."hex/settings.json".source
+  ];
+
   xdg.dataFile."applications/anomaly.hex.desktop".text = ''
     [Desktop Entry]
     Type=Application
