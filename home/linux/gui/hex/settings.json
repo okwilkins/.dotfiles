@@ -45,6 +45,12 @@
                 "tee mux"
             ]
         },
+        {
+            "term": "symlink",
+            "sounds_like": [
+                "Simlink"
+            ]
+        },
         "OpenCode",
         {
             "term": "NixOS",
@@ -138,7 +144,10 @@
             "term": "Karakeep",
             "sounds_like": [
                 "Carrakeep",
-                "Cara keep"
+                "Cara keep",
+                "Car keep",
+                "Carakeep",
+                "Carra Keep"
             ]
         }
     ],
