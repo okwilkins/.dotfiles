@@ -37,18 +37,14 @@ This setup also include full disk encryption and user auth via Yubikeys. Secrets
 
 ## Getting Started
 
-Git clone to the root of your home directory:
-
 ```bash
-cd ~
-git clone https://github.com/okwilkins/.dotfiles
+git clone https://github.com/okwilkins/.dotfiles ~/.dotfiles
+cd ~/.dotfiles
+nixos-rebuild switch --flake .#oak --sudo  # Replace oak with your host
 ```
 
-To install the setup for a given host run:
-
-```bash
-sudo nixos-rebuild switch --flake .#<INSERT HOST>
-```
+- `nrs` rebuilds and switches the current host with [rom](https://github.com/manic-systems/rom).
+- `nru` updates flake inputs and `npins` sources.
 
 [AirPlay setup](docs/airplay.md)
 
