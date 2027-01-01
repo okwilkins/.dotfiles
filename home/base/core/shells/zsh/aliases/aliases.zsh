@@ -35,6 +35,18 @@ alias lg=lazygit
 alias ld=lazydocker
 alias n=nvim
 
+function nrs() {
+  setopt localoptions pipefail
+  nixos-rebuild switch \
+    --flake "$HOME/.dotfiles#${HOST%-nixos}" \
+    --sudo --log-format internal-json "$@" 2>&1 | rom
+}
+
+function nru() (
+  builtin cd "$HOME/.dotfiles" || return
+  nix flake update && npins update
+)
+
 # Programming
 # Python
 alias python=python3

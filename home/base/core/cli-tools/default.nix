@@ -8,6 +8,7 @@
   imports = [
     ./tmux.nix
     ./fzf.nix
+    ./rom.nix
   ];
   home.packages = with pkgs; [
     starship

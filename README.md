@@ -35,20 +35,24 @@ This setup also include full disk encryption and user auth via Yubikeys. Secrets
 ![Alt Text](https://drive.google.com/uc?export=view&id=1pJUVzmcKdJU_2lOdGMzKpiKd4rxzCLXh)
 ![Alt Text](https://drive.google.com/uc?export=view&id=1BuxdYWC8NKWpXXxSmOiyGMO3FgfE0NN1)
 
-## Getting Started
+## Set up NixOS
 
-Git clone to the root of your home directory:
+For the first rebuild, replace `oak` with your host's flake name.
 
 ```bash
 cd ~
 git clone https://github.com/okwilkins/.dotfiles
+cd ~/.dotfiles
+nixos-rebuild switch --flake .#oak --sudo
 ```
 
-To install the setup for a given host run:
+After the first rebuild, open a new Zsh session. Run either command from any directory.
 
-```bash
-sudo nixos-rebuild switch --flake .#<INSERT HOST>
-```
+- `nrs` rebuilds and switches the current host. [rom](https://github.com/manic-systems/rom) shows the live build tree and a final summary table.
+- `nru` updates the flake inputs and `npins` sources without rebuilding. Run `nrs` to apply the updates.
+
+`nrs` removes the `-nixos` suffix from `$HOST`, so `oak-nixos` selects `oak` and `birch-nixos` selects `birch`.
+It forwards extra flags to `nixos-rebuild`. For example, run `nrs --show-trace` for a full error trace.
 
 [AirPlay setup](docs/airplay.md)
 
