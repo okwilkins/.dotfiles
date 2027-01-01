@@ -90,9 +90,9 @@
       },
       "branch": "main",
       "submodules": false,
-      "revision": "21a2ea88a5d73022a8f8079f6a710399e343113b",
-      "url": "https://github.com/cursor/plugins/archive/21a2ea88a5d73022a8f8079f6a710399e343113b.tar.gz",
-      "hash": "sha256-pKCIP+XznNZlXzykmGIY3dpqEpbRacNncn6FSJVTbgI="
+      "revision": "6806285baa693aa11896f68bdb1b9d12d54ff779",
+      "url": "https://github.com/cursor/plugins/archive/6806285baa693aa11896f68bdb1b9d12d54ff779.tar.gz",
+      "hash": "sha256-WHHhmPMpJD/CDsUdxZfos+ch4FnoK5jGEjEkDa6R0WI="
     },
     "ghostty-cursor-shaders": {
       "type": "Git",
@@ -129,9 +129,9 @@
       },
       "branch": "main",
       "submodules": false,
-      "revision": "2aa247e8fcfee57e520048e02eca3e33dfebfe67",
-      "url": "https://github.com/noctalia-dev/community-plugins/archive/2aa247e8fcfee57e520048e02eca3e33dfebfe67.tar.gz",
-      "hash": "sha256-cJDeFpjLFszUTJ5JPPT2T3RWjtG10Vxiuc1Yy/8shgM="
+      "revision": "2e07b412a45537a3ba87f0a87d469562536081eb",
+      "url": "https://github.com/noctalia-dev/community-plugins/archive/2e07b412a45537a3ba87f0a87d469562536081eb.tar.gz",
+      "hash": "sha256-uI0cAGWwpvwM8GShhSW+SRMlgElbs+Cs0+CT5D3I1y0="
     },
     "noctalia-official-plugins": {
       "type": "Git",
@@ -142,9 +142,9 @@
       },
       "branch": "main",
       "submodules": false,
-      "revision": "d970c00ad135fa53a81576964180883dc93db920",
-      "url": "https://github.com/noctalia-dev/official-plugins/archive/d970c00ad135fa53a81576964180883dc93db920.tar.gz",
-      "hash": "sha256-GyZkDuklJnHnSgdqtuKFBdY5MaYyI9sPnY5NoExIKdU="
+      "revision": "67999b93042f13db9406cb18daf1bdb73da425b1",
+      "url": "https://github.com/noctalia-dev/official-plugins/archive/67999b93042f13db9406cb18daf1bdb73da425b1.tar.gz",
+      "hash": "sha256-Gx9Y3K7llq0EKdPswtdgsbTVsmRndgHAh2KSlPA/+tQ="
     },
     "rose-pine-hyprcursor": {
       "type": "GitRelease",
