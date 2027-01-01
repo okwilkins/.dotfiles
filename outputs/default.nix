@@ -7,7 +7,7 @@
 }@inputs:
 let
   inherit (inputs.nixpkgs) lib;
-  overlays = import ../overlays/default.nix { inherit inputs; };
+  overlays = import ../overlays;
 
   nixosSystems = {
     x86_64-linux = import ./x86_64-linux {
