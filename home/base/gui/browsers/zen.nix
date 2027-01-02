@@ -178,7 +178,7 @@ in
             "{a4c4eda4-fb84-4a84-b4a1-f7c1cbf2a1ad}" # Refined GitHub
             "{762f9885-5a13-4abd-9c77-433dcd38b8fd}" # Return YouTube Dislike
             "uBlock0@raymondhill.net" # uBlock Origin
-            "{356f451b-e441-4bf4-8683-f33a29c38cc6}" # Simplified Twitter
+            "{e7476172-097c-4b77-b56e-f56a894adca9}" # Minimal Theme for X / Twitter
           ]
           (id: {
             install_url = "https://addons.mozilla.org/firefox/downloads/latest/${lib.escapeURL id}/latest.xpi";
